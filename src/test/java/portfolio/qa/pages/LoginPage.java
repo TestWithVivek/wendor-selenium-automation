@@ -115,7 +115,7 @@ public final class LoginPage extends StagingPage {
             }
             String message = Arrays.stream(descriptions.trim().split("\\s+"))
                     .filter(id -> !id.isEmpty())
-                    .flatMap(id -> browser.findElements(By.id(id)).stream())
+                    .<WebElement>flatMap(id -> browser.findElements(By.id(id)).stream())
                     .filter(WebElement::isDisplayed)
                     .map(WebElement::getText)
                     .filter(text -> !text.isBlank())
