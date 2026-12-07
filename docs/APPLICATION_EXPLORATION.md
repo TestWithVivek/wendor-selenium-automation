@@ -1,0 +1,43 @@
+# Application exploration
+
+On 6 December 2026, a fresh Chrome session opened the authorized staging root and rendered the signed-out sign-in form. An isolated browser context was used to inspect field associations and exercise client-side validation. That exploratory session blocked non-read network requests. Neither validation check caused an additional blocked request at submission.
+
+| Module | Feature | User action | Observed result | Candidate test | Feasibility |
+| --- | --- | --- | --- | --- | --- |
+| Sign in | Form | Open the staging root in a fresh browser | Sign In heading, email and password fields, and submit button render | Verify that the core controls are visible | Automated |
+| Sign in | Password visibility | Enter synthetic text and click the visibility toggle twice | The password input switches to text and then back to password | Verify the input type at each state | Automated |
+| Sign in | Required input | Click Sign In with both fields blank | The email and password fields each expose an associated inline error | Verify both messages and their field associations | Automated |
+| Sign in | Email format | Enter malformed email and synthetic text in the password field, then click Sign In | Chrome identifies the email as invalid and the sign-in form remains visible | Verify native validation on the email control | Automated |
+| Sign in | Cookie preferences | Reject optional cookies | The prompt closes, the choice persists on reload, and recovery remains accessible | Dismiss the prompt and navigate to recovery | Automated |
+| Password recovery | Recovery form | Follow the recovery link and enter a valid synthetic email | The page retains the email, Chrome accepts its format, and the send-code button is available | Verify form entry and availability | Automated through form entry |
+| Password recovery | Return navigation | Click Back to Sign in | The sign-in heading and form reappear | Verify return to sign-in | Automated |
+| Vendor registration | Registration form | Follow the vendor account link | Email, an optional website field, both password fields, an agreement checkbox, and a submit button appear | Verify the registration form and optional website field | Automated |
+| Vendor registration | Password strength | Type a complex synthetic password | The password indicator shows Very Strong | Verify the strength label | Automated |
+| Vendor registration | Password visibility | Use the two field-specific toggles | Each control reveals and masks only its associated input | Verify independent toggling | Automated |
+| Vendor registration | Agreement selection | Select and clear the agreement | The checkbox changes state on each click | Verify checkbox selection without submitting | Automated |
+| Vendor registration | Existing-account navigation | Click Sign In on the registration page | The sign-in heading and form reappear | Verify return to sign-in | Automated |
+| Sign in and registration | Policy links | Inspect their displayed labels and destinations | Policy links target a different origin | Link destination checks require authorization for that origin | Observed presence |
+
+The empty form uses application-level validation. A malformed, nonempty email is handled by the browser’s email input validation. Assert the presence of Chrome’s native validation message without matching localized browser text. Inline application errors are associated with fields via `aria-invalid` and `aria-describedby`.
+
+## Authenticated access
+
+The authorized account signed in and landed on Dashboard. The browser inspection captured headings, control states, and the presence of page regions. Access credentials, record values, account details, and authenticated screenshots are excluded from the project.
+
+| Module | User action | Observed result | Automation |
+| --- | --- | --- | --- |
+| Dashboard | Sign in and reload the landing page | The dashboard, calendar summary, packages summary, and a summary table render. Reload preserves the session. | Dashboard and session refresh checks |
+| Bookings | Open Bookings | The heading and list table appear. | Navigation and table visibility |
+| Calendar | Open Calendar | Today, Day, Week, and Month controls are available. | Navigation and available controls |
+| Packages | Open Packages | The heading and list table appear. | Navigation and table visibility |
+| Messages | Open Messages | The page heading appears. | Navigation smoke check |
+| Templates | Open Templates | The page heading appears. | Navigation smoke check |
+| Reviews | Open Reviews | The page heading appears. | Navigation smoke check |
+| Transaction History | Open Transaction History | The heading and history table appear. | Navigation and table visibility |
+| Account menu | Open the menu, choose Logout, and confirm Yes | The sign-in form returns. A direct request to Bookings also shows sign-in. | Logout and protected-route check |
+
+The rendered controls under test provided input names, route anchors, headings, and ARIA roles as locator anchors. The observed test IDs in Bookings and Packages belonged to guided-tour controls outside these scenarios. The Packages page adds query parameters after navigation, so the page object waits for the staging path and the test checks the displayed heading and table. Browser exploration blocked GraphQL mutations while inspecting authenticated screens.
+
+Recovery and registration were exercised through navigation and form interaction. Sending a recovery code and submitting the registration form require separate authorization.
+
+Account settings and profile appeared in the menu. Their contents, invalid-password behavior, role differences, and data-dependent search, filters, and pagination remain candidates for additional exploration. Confirm lockout limits before running an invalid-password scenario. Obtain authorization and a disposable data scope before submitting any form that changes persisted records.

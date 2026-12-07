@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Automation framework fixture</title>
+</head>
+<body>
+    <h1>Automation framework fixture</h1>
+    <label for="sample-name">Sample name</label>
+    <input id="sample-name">
+    <label for="sample-option">Sample option</label>
+    <select id="sample-option">
+        <option>First</option>
+        <option>Second</option>
+    </select>
+    <button id="preview" type="button">Preview</button>
+    <p id="result" aria-live="polite"></p>
+    <script>
+        document.querySelector('#preview').addEventListener('click', () => {
+            const name = document.querySelector('#sample-name').value;
+            const option = document.querySelector('#sample-option').value;
+            const result = document.querySelector('#result');
+            requestAnimationFrame(() => {
+                result.textContent = name + ' / ' + option;
+                result.dataset.ready = 'true';
+            });
+        });
+    </script>
+</body>
+</html>
