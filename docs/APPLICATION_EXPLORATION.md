@@ -40,4 +40,16 @@ The rendered controls under test provided input names, route anchors, headings, 
 
 Recovery and registration were exercised through navigation and form interaction. Sending a recovery code and submitting the registration form require separate authorization.
 
-Account settings and profile appeared in the menu. Their contents, invalid-password behavior, role differences, and data-dependent search, filters, and pagination remain candidates for additional exploration. Confirm lockout limits before running an invalid-password scenario. Obtain authorization and a disposable data scope before submitting any form that changes persisted records.
+## Read-only and unsaved workflows
+
+| Area | Observed workflow | Test scope |
+| --- | --- | --- |
+| Bookings | Status choices include Booking Confirmed. Add New Booking opens a form with a Partner 1 Name field and Cancel returns to the list. | Select and reset status. Fill a synthetic name without submitting. |
+| Calendar | Month, Week, and Day select distinct views. Previous and Next move the displayed period, and Today brings it back. The unavailability dialog includes a description and Cancel. | Change views, round-trip the period, and discard an unsaved description. |
+| Packages | Search produces a No packages found message for an unmatched name. Package type includes Instant. Packages and Add-ons are separate tabs. | Verify results recover after clearing, reset the type filter, switch tabs, and leave an unsaved package name. |
+| Templates | Workflow search has a distinct no-match message. Workflows and Emails use separate tabs. Create Workflow opens the editor and browser Back returns to the list. | Search and restore the list, switch tabs, and leave the editor before saving. |
+| Transaction History | Status includes Paid, methods include Deposit, and date ranges include Last 7 days. Search by client name can return an empty result. | Round-trip each filter and verify clearing search restores the history table. |
+| Messages | Conversation search is available and the conversation pane shows No conversation selected. | Type and clear a synthetic query while leaving the pane unselected. |
+| Profile and settings | The account menu opens Profile and Settings. Business, Mail, Security, Billing, and Subscription are available as tabs. | Navigate and verify tab state before editing any preferences. |
+
+Booking search did not produce a reproducible result change during exploration, and the account exposed no review action or conversation fixture for exercising those deeper flows. Pagination and role-specific behavior still require an approved, stable dataset. Saved changes, messages, payments, and external integrations require a separately authorized disposable scope.

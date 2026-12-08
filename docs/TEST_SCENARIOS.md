@@ -34,6 +34,31 @@ Each scenario uses a new Chrome session against the approved staging origin. The
 | NAV-06 | `vendorCanOpenTheTemplatesPage` | The Templates heading appears. |
 | NAV-07 | `vendorCanOpenTransactionHistory` | Transaction History renders its heading and table. |
 
+## Module workflows
+
+| Area | Scenario | Asserted outcome |
+| --- | --- | --- |
+| Bookings | Select Booking Confirmed and restore All Status | The filter menu checks each selected option and the unfiltered table is available. |
+| Bookings | Enter a synthetic partner name and reopen the booking list | The form retains the name while editing and the booking table is available after leaving it. |
+| Calendar | Switch between Week, Day, and Month | The calendar marks the requested view active. |
+| Calendar | Navigate between months and choose Today | The displayed period changes and returns to the current month. |
+| Calendar | Draft an unavailability description and cancel | The dialog closes and the calendar remains on its original period. |
+| Packages | Search for an unmatched package name and clear it | The empty result appears and clearing restores rows. |
+| Packages | Select Instant and restore all package types | The catalog updates and clears its displayed type filter. |
+| Packages | Switch to Add-ons and back | Each catalog tab presents its own add control. |
+| Packages | Enter a synthetic package name and reopen the catalog | The form retains the draft text and catalog search shows no saved record for it. |
+| Templates | Switch between Workflows and Emails | Each workspace shows its observed control. |
+| Templates | Search for a synthetic workflow template and clear it | The no-match state appears, then rows return. |
+| Templates | Open an unsaved workflow template draft and go back | The editor opens and browser Back restores the workflow search. |
+| Transaction History | Select Paid and restore all statuses | The history filter reflects both selections. |
+| Transaction History | Choose Last 7 days and restore Last 30 days | The history reflects the selected date ranges. |
+| Transaction History | Choose Deposit and restore all methods | The history filter reflects both payment method selections. |
+| Transaction History | Search for a synthetic client name and clear it | The empty-state message appears, then history rows return. |
+| Messages | Type and clear a conversation search | The query resets and the conversation pane stays unselected. |
+| Profile | Select the Business tab | The profile marks Business active. |
+| Settings | Select Security and return to Mail | Security becomes active and returning shows Email Settings. |
+| Settings | Open Billing and Subscription | Both settings sections can be selected without editing values. |
+
 ## Framework checks
 
 | Area | Expected result |
@@ -50,6 +75,8 @@ On 6 December 2026, `mvn clean test` passed 13 invocations. With staging enabled
 On 7 December 2026, `mvn clean test -Pauthenticated` passed all 35 invocations with zero failures, errors, or skips. The run included 10 authenticated, 12 signed-out staging, and 13 framework checks. It used a 25-second explicit wait timeout. Surefire XML and the Extent HTML report both include all 10 authenticated results.
 
 The public release passed 16 framework checks with `mvn clean test`. These cover the explicit staging URL requirement, rejection of the public portal as a target, and navigation restricted to the configured staging origin.
+
+On 8 December 2026, all 20 module workflow scenarios recorded passing results across targeted staging runs. The runs used an authorized account with existing package, template, and transaction rows. The default public workflow continues to run the 16 synthetic fixture checks.
 
 ## Pending exploration
 

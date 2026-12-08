@@ -91,7 +91,7 @@ Inject `WENDOR_TEST_USERNAME` and `WENDOR_TEST_PASSWORD` from your secret store 
 mvn clean test -Pauthenticated
 ```
 
-Add `-Dtest.groups=authenticated` to run only the authenticated cases. They exercise sign-in, dashboard rendering, session refresh, module navigation, and logout. The browser setup blocks the observed JSON GraphQL mutations during those checks. Authenticated screenshots are disabled.
+Add `-Dtest.groups=authenticated` to run only the authenticated cases. Add `-Dtest='*WorkflowTest'` to focus on the module workflows. Search comparisons require an authorized account with existing packages, workflow templates, and transactions. The authenticated browser accepts read-only GraphQL fetches and blocks other vendor writes made through `fetch`. Authenticated screenshots are disabled.
 
 ## Environment settings
 
@@ -113,7 +113,8 @@ Use `.env.example` as a reference for process environment variables. Maven does 
 | --- | --- |
 | Fixture | Staging opt-in, destination checks, credential redaction, explicit waits, text and dropdown interactions, and valid PNG screenshot capture. |
 | Signed-out staging | Sign-in controls, password reveal and mask, blank and malformed input validation, optional cookie rejection, recovery navigation and valid email entry, registration navigation, optional website field, password strength, independent visibility toggles, and agreement selection. |
-| Authenticated staging | Valid sign-in, dashboard widgets, session persistence on refresh, logout and protected-route behavior, and navigation to Bookings, Calendar, Packages, Messages, Templates, Reviews, and Transaction History. |
+| Authenticated staging | Sign-in, session refresh and logout, seven module navigation checks, booking and package filters, package and transaction search, calendar view and period navigation, payment filters, workflow and email templates, conversation search, and account settings. |
+| Unsaved staging workflows | Enter synthetic values and leave booking, package, and calendar forms. Open the workflow template editor and return to the list. |
 
 See [application exploration](docs/APPLICATION_EXPLORATION.md) and the [scenario inventory](docs/TEST_SCENARIOS.md) for observations and test coverage.
 
@@ -133,6 +134,6 @@ Pushes, pull requests, and manual dispatches run the fixture suite on Java 17 wi
 
 ## Future enhancements
 
-- Add search, filtering, and pagination scenarios with approved, stable staging fixtures.
-- Expand coverage to account settings and profile after verifying role-specific controls and safe test data.
+- Add pagination and booking search comparisons when stable staging fixtures make their effects reproducible.
+- Extend review management coverage when the staging account exposes actionable review controls.
 - Add synthetic record creation or editing only after the application owner approves a disposable data scope and cleanup procedure.

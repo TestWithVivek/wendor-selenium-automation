@@ -41,39 +41,59 @@ public final class DashboardPage extends StagingPage {
     }
 
     public LoginPage logOut() {
-        verifyOrigin();
-        click(ACCOUNT_MENU);
-        click(LOGOUT);
+        chooseAccountItem(LOGOUT);
         click(CONFIRM_LOGOUT);
         return new LoginPage(driver, configuration);
     }
 
-    public PortalSectionPage openBookings() {
-        return openSection("/booking", "Bookings");
+    public BookingsPage openBookings() {
+        followStagingLink(By.cssSelector("a[href='/booking']"));
+        return new BookingsPage(driver, configuration);
     }
 
-    public PortalSectionPage openPackages() {
-        return openSection("/package", "Packages");
+    public PackagesPage openPackages() {
+        followStagingLink(By.cssSelector("a[href='/package']"));
+        return new PackagesPage(driver, configuration);
     }
 
-    public PortalSectionPage openCalendar() {
-        return openSection("/calendar", "Calendar");
+    public CalendarPage openCalendar() {
+        followStagingLink(By.cssSelector("a[href='/calendar']"));
+        return new CalendarPage(driver, configuration);
     }
 
     public PortalSectionPage openReviews() {
         return openSection("/google-reviews", "Reviews");
     }
 
-    public PortalSectionPage openMessages() {
-        return openSection("/messages", "Messages");
+    public MessagesPage openMessages() {
+        followStagingLink(By.cssSelector("a[href='/messages']"));
+        return new MessagesPage(driver, configuration);
     }
 
-    public PortalSectionPage openTemplates() {
-        return openSection("/template", "Templates");
+    public TemplatesPage openTemplates() {
+        followStagingLink(By.cssSelector("a[href='/template']"));
+        return new TemplatesPage(driver, configuration);
     }
 
-    public PortalSectionPage openTransactionHistory() {
-        return openSection("/transactions", "Transaction History");
+    public TransactionsPage openTransactionHistory() {
+        followStagingLink(By.cssSelector("a[href='/transactions']"));
+        return new TransactionsPage(driver, configuration);
+    }
+
+    public AccountPage openProfile() {
+        chooseAccountItem(By.xpath("//*[@role='menuitem' and normalize-space()='Profile']"));
+        return new AccountPage(driver, configuration, "Business");
+    }
+
+    public AccountPage openSettings() {
+        chooseAccountItem(By.xpath("//*[@role='menuitem' and normalize-space()='Settings']"));
+        return new AccountPage(driver, configuration, "Mail Settings");
+    }
+
+    private void chooseAccountItem(By item) {
+        verifyOrigin();
+        click(ACCOUNT_MENU);
+        click(item);
     }
 
     private PortalSectionPage openSection(String path, String title) {
